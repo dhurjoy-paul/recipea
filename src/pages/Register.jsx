@@ -10,6 +10,8 @@ import InputField from '../components/ui/InputField'
 import { AuthContext } from '../contexts/AuthContext'
 import { auth } from '../firebase/firebase.init'
 import validate from '../utils/validate'
+import AuthSignIn from '../components/AuthSignIn'
+import { FaHome } from "react-icons/fa";
 
 const SignUp = () => {
   const navigate = useNavigate();
@@ -79,13 +81,9 @@ const SignUp = () => {
   }
 
   return (
-    <div className='h-screen flex items-center justify-center'>
-      {/* <Helmet>
-        <title>FireAuth | Sign Up</title>
-        <meta name="description" content="A modern authentication app using Firebase, React, and Tailwind CSS." />
-      </Helmet> */}
-      <div className="shadow-lg bg-slate-100 rounded-2xl mb-6 w-[480px] mx-auto border border-dashed">
-        <h4 className='text-xl font-medium text-center pt-6 pb-2'>Register yourself in our notebook</h4>
+    <div className='w-[440px] h-screen mx-auto flex flex-col gap-6 justify-center items-center'>
+      <div className="shadow-lg bg-base-200 rounded-2xl w-[440px] mx-auto border border-dashed">
+        <h4 className='text-2xl font-medium text-center pt-6 pb-2'>Register yourself on our notebook</h4>
         <div className="card-body">
           <form onSubmit={handleRegister} className='text-lg space-y-4'>
             <InputField icon={<FaRegPenToSquare color='#848E94' />} name='name' placeholder='Enter your fullname ...' ariaLabel='fullname' hint='Enter your fullname' />
@@ -99,12 +97,14 @@ const SignUp = () => {
               <Button2 label='Register' icon={<LuNotebookPen size={22} type='submit' />} />
             </div>
             <p className='text-base mt-2'>Already have an account? <Link
-              to='/auth/login' className='text-indigo-600 underline hover:text-indigo-500'>Login</Link></p>
+              to='/auth/login' className='text-primary underline hover:text-red-400'>Login</Link></p>
           </form>
         </div>
         {successMsg && <p className='text-center text-success font-medium px-6 pb-6'>Congrats!!! User created successfully.</p>}
         {error && <p className='text-center font-medium text-error px-6 pb-6'>{errorMsg}</p>}
       </div>
+      <AuthSignIn />
+      <Button2 label={`Back to Home`} to='/' icon={<FaHome />} />
     </div>
   )
 }

@@ -1,4 +1,4 @@
-import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut, updateProfile } from 'firebase/auth';
+import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { auth } from '../firebase/firebase.init';
@@ -21,13 +21,12 @@ const AuthProvider = ({ children }) => {
 
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [money, setMoney] = useState(10000);
-  const [billPaid, setBillPaid] = useState(false);
-  const [btnArr, setBtnArr] = useState([]);
+  // const [billPaid, setBillPaid] = useState(false);
+  // const [btnArr, setBtnArr] = useState([]);
 
-  const handleBtn = (id) => {
-    setBtnArr((prev) => [...prev, String(id)]);
-  };
+  // const handleBtn = (id) => {
+  //   setBtnArr((prev) => [...prev, String(id)]);
+  // };
 
   const createUser = (email, password) => {
     setLoading(true);
@@ -40,18 +39,18 @@ const AuthProvider = ({ children }) => {
 
   const signOutUser = () => { setLoading(true); return signOut(auth) }
 
-  const updateProfileData = (name, photo) => {
-    return updateProfile(auth.currentUser, {
-      displayName: name,
-      photoURL: photo
-    }).then(() => {
-      notifySuccess();
-      setUser({ ...auth.currentUser });
-    }).catch(error => {
-      notifyFailed(error.message)
-      console.error('Error updating profile:', error);
-    });
-  };
+  // const updateProfileData = (name, photo) => {
+  //   return updateProfile(auth.currentUser, {
+  //     displayName: name,
+  //     photoURL: photo
+  //   }).then(() => {
+  //     notifySuccess();
+  //     setUser({ ...auth.currentUser });
+  //   }).catch(error => {
+  //     notifyFailed(error.message)
+  //     console.error('Error updating profile:', error);
+  //   });
+  // };
 
   useEffect(() => {
     const unSubscribe = onAuthStateChanged(auth, currentUser => {
@@ -61,7 +60,7 @@ const AuthProvider = ({ children }) => {
     return () => unSubscribe();
   }, []);
 
-  const userInfo = { user, loading, setLoading, createUser, signInUser, signOutUser, updateProfileData, money, setMoney, billPaid, setBillPaid, btnArr, handleBtn };
+  const userInfo = { user, loading, setLoading, createUser, signInUser, signOutUser };
 
   return (
     <AuthContext.Provider value={userInfo}>

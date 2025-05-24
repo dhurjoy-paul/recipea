@@ -9,6 +9,8 @@ import Button2 from '../components/ui/Button2'
 import Email from '../components/ui/Email'
 import { AuthContext } from '../contexts/AuthContext'
 import { auth } from '../firebase/firebase.init'
+import { FaHome } from "react-icons/fa";
+import DottedButton from '../components/ui/DottedButton'
 
 const Login = () => {
   const { signInUser } = useContext(AuthContext);
@@ -76,24 +78,26 @@ const Login = () => {
   }
 
   return (
-    <div className='w-[480px] h-screen mx-auto flex flex-col gap-6 justify-center items-center'>
+    <div className='w-[440px] h-screen mx-auto flex flex-col gap-6 justify-center items-center'>
       {/* <Helmet>
         <title>FireAuth | Login</title>
         <meta name="description" content="A modern authentication app using Firebase, React, and Tailwind CSS." />
       </Helmet> */}
-      <div className="shadow-lg w-[480px] bg-slate-100 rounded-2xl border border-dashed">
+      <div className="shadow-lg w-[440px] bg-base-200 rounded-2xl border border-dashed">
         <h4 className='text-2xl font-medium text-center pt-6 pb-2'>Log In</h4>
         <div className="card-body">
           <form onSubmit={handleLogin} className='text-lg'>
             <Email ref={emailRef} />
             <>
-              <label className="input validator text-lg w-full h-12 rounded-lg mt-5">
+              <label style={{ backgroundColor: "var(--color-input)" }} className="input validator text-lg w-full h-12 rounded-lg mt-5">
                 <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                   <g strokeLinejoin="round" strokeLinecap="round" strokeWidth="2.5" fill="none" stroke="currentColor" >
                     <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" ></path> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle>
                   </g>
                 </svg>
+
                 <input type={showPassword ? 'text' : 'password'} name='password' minLength="6" placeholder="Enter your password ..." aria-label="Password" required />
+
                 <button type='button' className="cursor-pointer text-[#848f95]"
                   onClick={() => setShowPassword(vis => !vis)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
@@ -106,7 +110,7 @@ const Login = () => {
 
             {/* forgot password */}
             <div className="mb-6">
-              <Link onClick={handleForgotPwd} className="link link-hover text-sm hover:text-blue-400">Forgot Password?</Link>
+              <Link onClick={handleForgotPwd} className="link link-hover text-sm hover:text-primary">Forgot Password?</Link>
             </div>
 
             {/* submit button */}
@@ -114,13 +118,14 @@ const Login = () => {
               <Button2 label='Login' icon={<MdLogin size={22} type='submit' />} />
             </div>
             <p className='text-base mt-2'>Don't have any account? <Link
-              to='/auth/register' className='text-indigo-600 underline hover:text-indigo-500'>Register</Link></p>
+              to='/auth/register' className='text-primary underline hover:text-red-400'>Register</Link></p>
           </form>
         </div>
         {successMsg && <p className='text-center text-success font-medium px-6 pb-6'>Hooray!!! You are logged in</p>}
         {error && <p className='text-center font-medium text-error px-6 pb-6'>{errorMsg}</p>}
       </div>
       <AuthSignIn />
+      <Button2 label={`Back to Home`} to='/' icon={<FaHome />} />
     </div>
   )
 }
