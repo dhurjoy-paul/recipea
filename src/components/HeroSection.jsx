@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 
 const HeroSection = () => {
   return (
-    <section className="max-w-7xl mx-auto px-6 xl:px-0 py-16 pt-30 md:pt-40 lg:pt-50">
+    <section className="max-w-7xl mx-auto px-6 xl:px-0 pb-24 pt-30 md:pt-40 lg:pt-50">
       <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-10">
         
         {/* Text Content */}

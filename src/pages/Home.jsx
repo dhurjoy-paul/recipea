@@ -1,11 +1,16 @@
-import React from 'react'
-import Carousel from '../components/Carousel'
+import { lazy, Suspense } from 'react'
+import Loader from '../components/ui/Loader'
+const HeroSection = lazy(() => import('../Components/HeroSection'))
+const Carousel = lazy(() => import('../Components/Carousel'))
 
 const Home = () => {
   return (
-    <>
-      <Carousel />
-    </>
+    <Suspense fallback={<Loader />}>
+      <main>
+        <HeroSection />
+        <Carousel />
+      </main>
+    </Suspense>
   )
 }
 

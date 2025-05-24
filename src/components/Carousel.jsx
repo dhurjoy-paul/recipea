@@ -1,22 +1,11 @@
 import { motion, useTransform, useScroll } from "framer-motion";
-import { useRef } from "react";
-import HeroSection from "./HeroSection";
+import { useRef, useLayoutEffect, useState } from "react";
+import TiltedMarquee from "./TiltedMarquee";
 
 const Carousel = () => {
   return (
     <div style={{ backgroundColor: "var(--color-background)" }}>
-      {/* <div className="flex h-48 items-center justify-center">
-        <span className="font-semibold uppercase text-neutral-500">
-          Scroll down
-        </span>
-      </div> */}
-      <HeroSection />
       <HorizontalScrollCarousel />
-      {/* <div className="flex h-48 items-center justify-center">
-        <span className="font-semibold uppercase text-neutral-500">
-          Scroll up
-        </span>
-      </div> */}
     </div>
   );
 };
@@ -27,16 +16,85 @@ const HorizontalScrollCarousel = () => {
     target: targetRef,
   });
 
-  const x = useTransform(scrollYProgress, [0, 1], ["1%", "-95%"]);
+  const viewportRef = useRef(null);
+  const carouselContentRef = useRef(null);
+
+  const [viewportWidth, setViewportWidth] = useState(0);
+  const [carouselTotalWidth, setCarouselTotalWidth] = useState(0);
+
+  const cardWidth = 450;
+
+  useLayoutEffect(() => {
+    const calculateWidths = () => {
+      if (viewportRef.current) {
+        setViewportWidth(viewportRef.current.offsetWidth);
+      }
+      if (carouselContentRef.current) {
+        setCarouselTotalWidth(carouselContentRef.current.offsetWidth);
+      }
+    };
+
+    calculateWidths();
+    window.addEventListener("resize", calculateWidths);
+    return () => window.removeEventListener("resize", calculateWidths);
+  }, [cards]);
+
+  let startXstr = "0px";
+  let endXstr = "0px";
+
+  if (viewportWidth > 0 && carouselTotalWidth > 0) {
+    let calculatedStartX;
+    let calculatedEndX;
+
+    if (carouselTotalWidth <= viewportWidth) {
+      calculatedStartX = (viewportWidth - carouselTotalWidth) / 2;
+      calculatedEndX = calculatedStartX;
+    } else {
+      calculatedStartX = viewportWidth / 2 - cardWidth / 2;
+      calculatedEndX = viewportWidth / 2 + cardWidth / 2 - carouselTotalWidth;
+    }
+
+    startXstr = `${calculatedStartX}px`;
+    endXstr = `${calculatedEndX}px`;
+  }
+
+  const x = useTransform(scrollYProgress, [0, 1], [startXstr, endXstr]);
 
   return (
-    <section ref={targetRef} className="relative h-[300vh]" style={{ backgroundColor: "var(--color-background)" }}>
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-        <motion.div style={{ x }} className="flex gap-4">
-          {cards.map((card) => {
-            return <Card card={card} key={card.id} />;
-          })}
-        </motion.div>
+    <section
+      ref={targetRef}
+      className="relative h-[300vh]"
+      style={{ backgroundColor: "var(--color-background, white)" }}
+    >
+      <div className="sticky top-0 h-screen flex flex-col justify-center">
+        <div className="h-[5vh]" />
+        <TiltedMarquee
+          text='🍴 "Taste the World — One Recipe at a Time."'
+          // bgColor="bg-indigo-500"
+          bgColor="bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500"
+          angle={-3}
+        />
+        <div
+          ref={viewportRef}
+          className="flex-grow flex items-center overflow-hidden"
+        >
+          <motion.div
+            ref={carouselContentRef}
+            style={{ x }}
+            className="flex gap-4"
+          >
+            {cards.map((card) => (
+              <Card card={card} key={card.id} />
+            ))}
+          </motion.div>
+        </div>
+        <TiltedMarquee
+          text='🧑‍🍳 "Cook. Create. Share. Repeat."'
+          // bgColor="bg-indigo-500"
+          bgColor="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"
+          angle={-3}
+        />
+        <div className="h-[5vh]" />
       </div>
     </section>
   );
@@ -46,16 +104,16 @@ const Card = ({ card }) => {
   return (
     <div
       key={card.id}
-      className="group relative h-[450px] w-[450px] overflow-hidden"
+      className="group relative h-[450px] w-[450px] overflow-hidden shrink-0"
     >
       <div
         style={{
           backgroundImage: `url(${card.url})`,
           backgroundSize: "cover",
           backgroundPosition: "center",
-          borderRadius: "16px"
+          borderRadius: "16px",
         }}
-        className="absolute inset-0 z-0 transition-transform duration-300 group-hover:scale-110 "
+        className="absolute inset-0 z-0 transition-transform duration-300 group-hover:scale-110"
       ></div>
     </div>
   );
