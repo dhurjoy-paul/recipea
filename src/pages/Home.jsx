@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import Loader from '../components/ui/Loader'
 import YoutubePromoSection from '../components/YoutubePromoSection'
+import Newsletter from '../components/Newsletter'
 const HeroSection = lazy(() => import('../Components/HeroSection'))
 const Carousel = lazy(() => import('../Components/Carousel'))
 
@@ -11,6 +12,7 @@ const Home = () => {
         <HeroSection />
         <Carousel />
         <YoutubePromoSection />
+        <Newsletter />
       </main>
     </Suspense>
   )

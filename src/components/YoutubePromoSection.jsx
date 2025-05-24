@@ -5,9 +5,9 @@ import { FaYoutube } from 'react-icons/fa'
 const YoutubePromoSection = () => {
   return (
     <section
-      className="py-20 px-6 transition-colors duration-300"
+      className="px-6 bg-neutral transition-colors duration-300"
     >
-      <div className="max-w-7xl mx-auto flex flex-col-reverse lg:flex-row items-center justify-between gap-12">
+      <div className="max-w-7xl  mx-auto flex flex-col-reverse lg:flex-row items-center justify-between gap-12 py-12">
 
         {/* Text Content */}
         <div className="w-full lg:w-1/2 bg-white dark:bg-neutral-800 p-8 rounded-3xl shadow-lg border border-orange-100 dark:border-neutral-700 text-center lg:text-left transition-colors duration-300">
