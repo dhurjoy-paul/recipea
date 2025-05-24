@@ -40,6 +40,7 @@ export default function AddRecipe() {
             draggable: true
           });
         }
+
         form.reset();
         setSelectedCategories([]);
       });

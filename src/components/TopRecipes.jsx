@@ -1,4 +1,4 @@
-import { FaHeart, FaRegHeart } from "react-icons/fa";
+import { FaHeart } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { Fade, Zoom } from "react-awesome-reveal";
 

@@ -9,6 +9,7 @@ import Home from "../pages/Home";
 import MyRecipes from "../pages/MyRecipes";
 import NotFoundPage from "../pages/NotFoundPage";
 import { h1 } from "motion/react-client";
+import RecipeDetails from "../pages/RecipeDetails";
 
 const router = createBrowserRouter([
   {
@@ -23,6 +24,8 @@ const router = createBrowserRouter([
       },
       {
         path: '/all-recipes',
+        hydrateFallbackElement: <h1>loading</h1>,
+        loader: () => fetch('http://localhost:3000/recipes'),
         Component: AllRecipes,
       },
       {
@@ -30,7 +33,15 @@ const router = createBrowserRouter([
         Component: AddRecipe,
       },
       {
+        path: '/recipe-details',
+        hydrateFallbackElement: <h1>loading</h1>,
+        loader: () => fetch('http://localhost:3000/recipes'),
+        Component: RecipeDetails,
+      },
+      {
         path: '/my-recipes',
+        hydrateFallbackElement: <h1>loading</h1>,
+        loader: () => fetch('http://localhost:3000/recipes'),
         Component: MyRecipes,
       },
     ]
