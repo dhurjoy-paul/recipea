@@ -53,7 +53,8 @@
   /* prefersdark: true; */
   color-scheme: dark;
 
-  --color-background: #1f2937; /* gray-800 */
+  /* --color-background: #1f2937; gray-800 */
+  --color-background: #181926; 
   --color-primary: #ea1b25;
   --color-secondary: #ffbe00;
 
@@ -72,4 +73,10 @@
   --color-error: #ef4444;
   --color-btn: var(--color-btn-dark);
   --color-btn-text: var(--color-btn-light);
+}
+
+.transparent {
+  /* background-color: rgba(255, 255, 255, 0.8); */
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-base-300);
 }
