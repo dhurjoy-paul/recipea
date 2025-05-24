@@ -1,0 +1,112 @@
+import { updateProfile } from 'firebase/auth'
+import { use, useState } from 'react'
+import { FaLink, FaRegPenToSquare } from 'react-icons/fa6'
+import { LuMail, LuNotebookPen } from 'react-icons/lu'
+import { Link, useLocation, useNavigate } from 'react-router'
+import { toast } from 'react-toastify'
+import AutoPwd from '../components/ui/AutoPwd'
+import Button2 from '../components/ui/Button2'
+import InputField from '../components/ui/InputField'
+import { AuthContext } from '../contexts/AuthContext'
+import { auth } from '../firebase/firebase.init'
+import validate from '../utils/validate'
+
+const SignUp = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from?.pathname || '/';
+  const { createUser } = use(AuthContext);
+
+  // auto password checking
+  const [pwd, setPwd] = useState('');
+  const [errors, setErrors] = useState([]);
+
+  // message system
+  const [successMsg, setSuccessMsg] = useState(false);
+  const [error, setError] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const handlePassChange = (e) => {
+    const value = e.target.value;
+    setPwd(value);
+    setErrors(validate(value));
+  };
+
+  const notifySuccess = () => toast.success(<ToastSuccess />);
+  const notifyFailed = (error) => toast.error(<ToastFailed error={error} />);
+  const ToastSuccess = () => (
+    <span className='text-lg text-green-600 font-semibold font-poppins'>Registration successful</span>
+  );
+  const ToastFailed = ({ error }) => (
+    <div className='font-semibold font-poppins'>
+      <div className='flex gap-3 mb-1'>
+        <span className='text-lg text-red-600 font-semibold font-poppins'>Registration failed</span>
+      </div>
+      <p>{error}</p>
+    </div>
+  );
+
+  const handleRegister = e => {
+    e.preventDefault();
+    const name = e.target.name.value;
+    const photo = e.target.photo.value;
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+
+    setSuccessMsg(false);
+    setError(false);
+    setErrorMsg('');
+
+    if (errors.length === 0 && pwd.length > 0) { console.log("Password Okay") } else return;
+
+    createUser(email, password)
+      .then(() => {
+        notifySuccess();
+
+        const profile = { displayName: name, photoURL: photo };
+        updateProfile(auth.currentUser, profile)
+          .then(() => console.log('Profile Created'))
+          .catch(error => console.log(error))
+        navigate(location.state ? location.state : '/');
+      })
+      .catch((error) => {
+        const errorMessage = error.message;
+        setError(true);
+        setErrorMsg(errorMessage);
+        notifyFailed(error.message);
+        console.log('Email-Password Register Error:', error);
+      });
+  }
+
+  return (
+    <div className='h-screen flex items-center justify-center'>
+      {/* <Helmet>
+        <title>FireAuth | Sign Up</title>
+        <meta name="description" content="A modern authentication app using Firebase, React, and Tailwind CSS." />
+      </Helmet> */}
+      <div className="shadow-lg bg-slate-100 rounded-2xl mb-6 w-[480px] mx-auto border border-dashed">
+        <h4 className='text-xl font-medium text-center pt-6 pb-2'>Register yourself in our notebook</h4>
+        <div className="card-body">
+          <form onSubmit={handleRegister} className='text-lg space-y-4'>
+            <InputField icon={<FaRegPenToSquare color='#848E94' />} name='name' placeholder='Enter your fullname ...' ariaLabel='fullname' hint='Enter your fullname' />
+            <InputField icon={<FaLink color='#848E94' />} name='photo' placeholder='Enter your photo url ...' ariaLabel='photo url' hint='Enter your valid photo URL' />
+            <InputField icon={<LuMail color='#848E94' />} name='email' placeholder='Enter your email address ...' ariaLabel='email address' hint='Enter valid email address' />
+
+            <AutoPwd onChange={handlePassChange} value={pwd} errors={errors} pwd={pwd} />
+
+            {/* submit button */}
+            <div className='flex flex-col'>
+              <Button2 label='Register' icon={<LuNotebookPen size={22} type='submit' />} />
+            </div>
+            <p className='text-base mt-2'>Already have an account? <Link
+              to='/auth/login' className='text-indigo-600 underline hover:text-indigo-500'>Login</Link></p>
+          </form>
+        </div>
+        {successMsg && <p className='text-center text-success font-medium px-6 pb-6'>Congrats!!! User created successfully.</p>}
+        {error && <p className='text-center font-medium text-error px-6 pb-6'>{errorMsg}</p>}
+      </div>
+    </div>
+  )
+}
+
+export default SignUp
