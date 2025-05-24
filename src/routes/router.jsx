@@ -8,6 +8,7 @@ import AuthLayout from "../layouts/AuthLayout";
 import Home from "../pages/Home";
 import MyRecipes from "../pages/MyRecipes";
 import NotFoundPage from "../pages/NotFoundPage";
+import { h1 } from "motion/react-client";
 
 const router = createBrowserRouter([
   {
@@ -16,6 +17,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
+        hydrateFallbackElement: <h1>loading</h1>,
         loader: () => fetch('http://localhost:3000/recipes'),
         Component: Home,
       },
