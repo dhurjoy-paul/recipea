@@ -9,6 +9,7 @@ const Home = () => {
       <main>
         <HeroSection />
         <Carousel />
+        
       </main>
     </Suspense>
   )

@@ -7,6 +7,7 @@ import AddRecipe from "../pages/AddRecipe";
 import AuthLayout from "../layouts/AuthLayout";
 import Home from "../pages/Home";
 import MyRecipes from "../pages/MyRecipes";
+import NotFoundPage from "../pages/NotFoundPage";
 
 const router = createBrowserRouter([
   {
@@ -47,7 +48,7 @@ const router = createBrowserRouter([
   },
   {
     path: '/*',
-    element: <h1 className="text-center text-2xl font-fondamento italic">Make your dish magical</h1>
+    element: <NotFoundPage />
   }
 ])
 
