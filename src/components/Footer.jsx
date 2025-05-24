@@ -5,7 +5,7 @@ import { Link } from 'react-router'
 const Footer = () => {
   return (
     <>
-      <footer className="bg-gradient-to-br from-[var(--color-base-100)] via-[var(--color-base-200)] to-[var(--color-neutral)] dark:from-[var(--color-base-300)] dark:via-[var(--color-base-100)] dark:to-[var(--color-neutral)] text-[var(--color-base-content)] border-t border-[var(--color-base-300)]">
+      <footer className="bg-gradient-to-br from-[var(--color-base-100)] via-[var(--color-base-200)] to-[var(--color-neutral)] text-[var(--color-base-content)] border-t border-[var(--color-base-300)]">
         <div className="footer sm:footer-horizontal max-w-7xl mx-auto p-10">
           <aside>
             <div><GiMeal size={70} /></div>
