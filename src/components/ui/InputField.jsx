@@ -1,5 +1,3 @@
-import React from 'react'
-
 const InputField = ({ icon, ref, type = 'text', name, pattern, placeholder, ariaLabel, hint }) => {
   return (
     <>

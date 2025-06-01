@@ -60,7 +60,7 @@ const TopRecipes = ({ recipes }) => {
       {/* Footer Button with Fade animation */}
       <Fade direction="up" delay={300} triggerOnce>
         <div className="text-center mt-8">
-          <Link to={`/all-recipes`} className="btn btn-outline btn-primary rounded-full border-2 font-semibold">Get All Recipes</Link>
+          <Link to='/all-recipes' className="btn btn-outline btn-primary rounded-full border-2 font-semibold">Get All Recipes</Link>
         </div>
       </Fade>
     </div>

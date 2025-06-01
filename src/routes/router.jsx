@@ -9,6 +9,7 @@ import Home from "../pages/Home";
 import MyRecipes from "../pages/MyRecipes";
 import NotFoundPage from "../pages/NotFoundPage";
 import RecipeDetails from "../pages/RecipeDetails";
+import UpdateRecipe from "../pages/UpdateRecipe";
 
 const router = createBrowserRouter([
   {
@@ -43,6 +44,12 @@ const router = createBrowserRouter([
         loader: () => fetch('http://localhost:3000/recipes'),
         Component: MyRecipes,
       },
+      {
+        path: '/update-recipe/:id',
+        hydrateFallbackElement: <h1>loading</h1>,
+        loader: ({ params }) => fetch(`http://localhost:3000/recipes/${params.id}`),
+        Component: UpdateRecipe,
+      }
     ]
   },
   {

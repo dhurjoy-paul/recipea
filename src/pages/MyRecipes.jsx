@@ -1,5 +1,5 @@
 import { FaHeart } from "react-icons/fa";
-import { useLoaderData } from "react-router";
+import { Link, useLoaderData } from "react-router";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Swal from "sweetalert2";
@@ -104,9 +104,11 @@ const MyRecipes = () => {
                 </div>
 
                 <div className="flex gap-2">
-                  <button className="btn btn-sm px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-md shadow-sm">
-                    Update
-                  </button>
+                  <Link to={`/update-recipe/${recipe._id}`}>
+                    <button className="btn btn-sm px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-md shadow-sm">
+                      Update
+                    </button>
+                  </Link>
                   <button onClick={() => handleDelete(recipe._id)} className="btn btn-sm px-4 bg-red-500 hover:bg-red-600 text-white rounded-md shadow-sm">
                     Delete
                   </button>
