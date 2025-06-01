@@ -2,9 +2,42 @@ import { FaHeart } from "react-icons/fa";
 import { useLoaderData } from "react-router";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import Swal from "sweetalert2";
 
 const MyRecipes = () => {
   const recipes = useLoaderData();
+
+  const handleDelete = (_id) => {
+    console.log(_id);
+    Swal.fire({
+      title: "Are you sure?",
+      text: "You won't be able to revert this!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!"
+    }).then((result) => {
+      if (result.isConfirmed) {
+
+        fetch(`http://localhost:3000/recipes/${_id}`, {
+          method: 'DELETE'
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (data.deletedCount) {
+              Swal.fire({
+                title: "Deleted!",
+                text: "Your recipe has been deleted.",
+                icon: "success"
+              });
+            }
+          })
+
+
+      }
+    });
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 mt-24">
@@ -74,7 +107,7 @@ const MyRecipes = () => {
                   <button className="btn btn-sm px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-md shadow-sm">
                     Update
                   </button>
-                  <button className="btn btn-sm px-4 bg-red-500 hover:bg-red-600 text-white rounded-md shadow-sm">
+                  <button onClick={() => handleDelete(recipe._id)} className="btn btn-sm px-4 bg-red-500 hover:bg-red-600 text-white rounded-md shadow-sm">
                     Delete
                   </button>
                 </div>

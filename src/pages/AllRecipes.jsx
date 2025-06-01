@@ -1,7 +1,7 @@
 import { FaHeart } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { Fade, Zoom } from "react-awesome-reveal";
-import { useLoaderData } from "react-router";
+import { Link, useLoaderData } from "react-router";
 
 const AllRecipes = () => {
   const recipes = useLoaderData();
@@ -48,9 +48,9 @@ const AllRecipes = () => {
                   <span className="text-black rounded-full border-2 border-base-content font-semibold bg-secondary text-xs px-3 py-1">
                     {recipe.cuisine}
                   </span>
-                  <button className="btn btn-sm bg-red-500 text-white hover:bg-red-600 border-none rounded-2xl">
+                  <Link to={`/recipe-details/${recipe._id}`} className="btn btn-sm bg-red-500 text-white hover:bg-red-600 border-none rounded-2xl">
                     See Details
-                  </button>
+                  </Link>
                 </div>
               </div>
             </motion.div>

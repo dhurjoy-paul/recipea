@@ -1,6 +1,7 @@
 import { FaHeart } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { Fade, Zoom } from "react-awesome-reveal";
+import { Link } from "react-router";
 
 const TopRecipes = ({ recipes }) => {
   return (
@@ -9,7 +10,7 @@ const TopRecipes = ({ recipes }) => {
       <Fade direction="down" triggerOnce>
         <div className="text-center mb-6">
           <h2 className="text-3xl font-fondamento text-primary">Top Delicious Recipes</h2>
-          <p className="text-base-content text-sm">based on favorites</p>
+          <p className="text-base-content text-sm">Based on favorites</p>
         </div>
       </Fade>
 
@@ -46,9 +47,9 @@ const TopRecipes = ({ recipes }) => {
                   <span className="text-black rounded-full border-2 border-base-content font-semibold bg-secondary text-xs px-3 py-1">
                     {recipe.cuisine}
                   </span>
-                  <button className="btn btn-sm bg-red-500 text-white hover:bg-red-600 border-none rounded-2xl">
+                  <Link to={`/recipe-details/${recipe._id}`} className="btn btn-sm bg-red-500 text-white hover:bg-red-600 border-none rounded-2xl">
                     See Details
-                  </button>
+                  </Link>
                 </div>
               </div>
             </motion.div>
@@ -59,7 +60,7 @@ const TopRecipes = ({ recipes }) => {
       {/* Footer Button with Fade animation */}
       <Fade direction="up" delay={300} triggerOnce>
         <div className="text-center mt-8">
-          <button className="btn btn-outline btn-primary rounded-full border-2 font-semibold">Get All Recipes</button>
+          <Link to={`/all-recipes`} className="btn btn-outline btn-primary rounded-full border-2 font-semibold">Get All Recipes</Link>
         </div>
       </Fade>
     </div>

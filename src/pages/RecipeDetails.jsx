@@ -4,29 +4,22 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 const RecipeDetails = () => {
-  // const recipes = useLoaderData();
-  const recipe = {
-    "_id": "6831c121a69e70e039618c28",
-    "image": "https://i.ibb.co/Mxmywy4N/spaghetti.jpg",
-    "title": "Classic Spaghetti",
-    "ingredients": "Spaghetti, Tomato Sauce, Garlic, Olive Oil, Basil",
-    "instructions": "Boil pasta. Sauté garlic in olive oil, add tomato sauce, simmer. Mix with pasta and top with basil.",
-    "cuisine": "Italian",
-    "prepTime": "25",
-    "categories": [
-      "Lunch",
-      "Dinner"
-    ],
-    "likeCount": 99
-  }
+  const recipe = useLoaderData();
 
   return (
     <div className="max-w-7xl min-h-[60vh] mx-auto px-4 py-8 mt-24">
       <ToastContainer />
-      <h2 className="text-3xl font-fondamento text-center text-primary mb-10">Recipes Details</h2>
+
+      <h2 className="text-3xl font-fondamento text-center text-primary mb-4">Recipes Details</h2>
+      <p className="space-x-1.5 text-center mb-6 font-fondamento font-bold">
+        <span className="text-xl">"</span>
+        <span className="text-primary">{recipe.likeCount}</span>
+        <span className="font-roboto font-medium italic"> people interested in</span>
+        <span className="font-roboto-mono italic text-secondary"> {recipe.title}</span>
+        <span className="text-xl">"</span>
+      </p>
 
       <div className="space-y-6">
-
         <div
           key={recipe._id}
           className="flex flex-col md:flex-row bg-base-200 rounded-xl shadow-sm border border-base-100 overflow-hidden hover:shadow-md transition duration-200"
@@ -68,11 +61,11 @@ const RecipeDetails = () => {
             {/* Ingredients & Instructions */}
             <div className="space-y-1 text-base text-base-content">
               <p>
-                <span className="font-medium">Ingredients:</span>{" "}
+                <span className="font-medium text-secondary">Ingredients:</span>{" "}
                 <span className="line-clamp-2">{recipe.ingredients}</span>
               </p>
               <p>
-                <span className="font-medium">Instructions:</span>{" "}
+                <span className="font-medium text-secondary">Instructions:</span>{" "}
                 <span className="line-clamp-2">{recipe.instructions}</span>
               </p>
             </div>
@@ -84,18 +77,12 @@ const RecipeDetails = () => {
                 <span className="text-base text-base-content font-roboto font-medium">{recipe.likeCount}</span>
               </div>
 
-              <div className="flex gap-2">
-                <button className="btn btn-sm px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-md shadow-sm">
-                  Update
-                </button>
-                <button className="btn btn-sm px-4 bg-red-500 hover:bg-red-600 text-white rounded-md shadow-sm">
-                  Delete
-                </button>
-              </div>
+              <button className="btn btn-sm px-4 bg-red-500 hover:bg-red-600 text-white rounded-md shadow-sm">
+                Add Favorite
+              </button>
             </div>
           </div>
         </div>
-
       </div>
     </div>
   );
