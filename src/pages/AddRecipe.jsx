@@ -113,7 +113,7 @@ const AddRecipe = () => {
                     setShowCuisineHint(false);
                   }
                 }}
-                className={`select h-12 rounded-lg w-full ${showCuisineHint ? 'border-red-500 focus:ring-red-500' : ''
+                className={`select text-lg h-12 rounded-lg w-full ${showCuisineHint ? 'border-red-500 focus:ring-red-500' : ''
                   }`}
                 style={{ backgroundColor: 'var(--color-input)' }}
               >
@@ -141,8 +141,9 @@ const AddRecipe = () => {
             />
           </div>
 
-          <div className='flex flex-col justify-center gap-4'>
+          <div className='flex flex-col justify-start gap-4'>
             <TextAreaField
+              Style={{ marginTop: "5px" }}
               text='Instructions'
               icon={<LuText color='#848E94' />}
               name='instructions'
@@ -154,8 +155,8 @@ const AddRecipe = () => {
             />
 
             <fieldset className='border border-base-300 rounded-md p-4'>
-              <legend className='text-lg font-semibold flex items-center gap-2'>
-                <MdCategory /> Categories
+              <legend className='text-lg flex items-center gap-2'>
+                <MdCategory fill='#848e94' /> Categories
               </legend>
               <div className='grid grid-cols-2 sm:grid-cols-3 gap-2 mt-2'>
                 {categoryOptions.map((category) => (
