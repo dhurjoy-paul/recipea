@@ -21,12 +21,6 @@ const AuthProvider = ({ children }) => {
 
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  // const [billPaid, setBillPaid] = useState(false);
-  // const [btnArr, setBtnArr] = useState([]);
-
-  // const handleBtn = (id) => {
-  //   setBtnArr((prev) => [...prev, String(id)]);
-  // };
 
   const createUser = (email, password) => {
     setLoading(true);
@@ -39,19 +33,6 @@ const AuthProvider = ({ children }) => {
 
   const signOutUser = () => { setLoading(true); return signOut(auth) }
 
-  // const updateProfileData = (name, photo) => {
-  //   return updateProfile(auth.currentUser, {
-  //     displayName: name,
-  //     photoURL: photo
-  //   }).then(() => {
-  //     notifySuccess();
-  //     setUser({ ...auth.currentUser });
-  //   }).catch(error => {
-  //     notifyFailed(error.message)
-  //     console.error('Error updating profile:', error);
-  //   });
-  // };
-
   useEffect(() => {
     const unSubscribe = onAuthStateChanged(auth, currentUser => {
       if (currentUser) { setUser(currentUser); setLoading(false); }
@@ -60,7 +41,7 @@ const AuthProvider = ({ children }) => {
     return () => unSubscribe();
   }, []);
 
-  const userInfo = { user, loading, setLoading, createUser, signInUser, signOutUser };
+  const userInfo = { user, setUser, loading, setLoading, createUser, signInUser, signOutUser };
 
   return (
     <AuthContext.Provider value={userInfo}>

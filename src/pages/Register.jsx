@@ -14,10 +14,10 @@ import AuthSignIn from '../components/AuthSignIn'
 import { FaHome } from "react-icons/fa";
 
 const SignUp = () => {
+  const { createUser, setUser } = use(AuthContext);
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from?.pathname || '/';
-  const { createUser } = use(AuthContext);
 
   // auto password checking
   const [pwd, setPwd] = useState('');
@@ -36,6 +36,7 @@ const SignUp = () => {
 
   const notifySuccess = () => toast.success(<ToastSuccess />);
   const notifyFailed = (error) => toast.error(<ToastFailed error={error} />);
+  const notifyInvalid = (error) => toast.error(<ToastInvalid />);
   const ToastSuccess = () => (
     <span className='text-lg text-green-600 font-semibold font-poppins'>Registration successful</span>
   );
@@ -47,13 +48,21 @@ const SignUp = () => {
       <p>{error}</p>
     </div>
   );
+  const ToastInvalid = ({ error }) => (
+    <div className='font-semibold font-poppins'>
+      <div className='flex gap-3 mb-1'>
+        <span className='text-lg text-red-600 font-semibold font-poppins'>Registration failed</span>
+      </div>
+      <p>Email already in use</p>
+    </div>
+  );
 
   const handleRegister = e => {
     e.preventDefault();
-    const name = e.target.name.value;
-    const photo = e.target.photo.value;
-    const email = e.target.email.value;
-    const password = e.target.password.value;
+    const form = e.target;
+    const formData = new FormData(form);
+    const { password, ...userInfo } = Object.fromEntries(formData.entries());
+    const { name, email, photo } = userInfo;
 
     setSuccessMsg(false);
     setError(false);
@@ -62,21 +71,48 @@ const SignUp = () => {
     if (errors.length === 0 && pwd.length > 0) { console.log("Password Okay") } else return;
 
     createUser(email, password)
-      .then(() => {
-        notifySuccess();
+      .then((result) => {
+        const userProfile = {
+          ...userInfo,
+          creationTime: result.user?.metadata?.creationTime,
+          lastSignInTime: result.user?.metadata?.lastSignInTime
+        }
+
+        // saving user info on MongoDB
+        fetch('http://localhost:3000/users', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json'
+          },
+          body: JSON.stringify(userProfile)
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (data.insertedId) {
+              notifySuccess();
+            }
+          })
 
         const profile = { displayName: name, photoURL: photo };
         updateProfile(auth.currentUser, profile)
-          .then(() => console.log('Profile Created'))
-          .catch(error => console.log(error))
-        navigate(location.state ? location.state : '/');
+          .then(() => {
+            setUser({ ...auth.currentUser });
+            console.log('Profile Created');
+            navigate(from);
+          }).catch(error => console.log(error));
       })
+      
       .catch((error) => {
         const errorMessage = error.message;
         setError(true);
         setErrorMsg(errorMessage);
-        notifyFailed(error.message);
+
         console.log('Email-Password Register Error:', error);
+        if (errorMessage === "Firebase: Error (auth/email-already-in-use).") {
+          notifyInvalid();
+          return;
+        }
+        notifyFailed(error.message);
       });
   }
 
