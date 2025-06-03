@@ -52,6 +52,19 @@ const Login = () => {
 
     signInUser(email, password)
       .then((userCredential) => {
+        const signInInfo = { email, lastSignInTime: userCredential.user?.metadata?.lastSignInTime }
+
+        // saving user info on MongoDB
+        fetch('http://localhost:3000/users', {
+          method: 'PATCH',
+          headers: {
+            'content-type': 'application/json'
+          },
+          body: JSON.stringify(signInInfo)
+        })
+          .then(res => res.json())
+          .then(data => { console.log('Login Successful') })
+
         notifySuccess();
         navigate(location.state ? location.state : '/');
       })

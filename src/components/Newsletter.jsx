@@ -1,7 +1,13 @@
 import { FiSend } from "react-icons/fi";
 import { motion } from "framer-motion";
+import { toast } from 'react-toastify'
 
 export default function Newsletter() {
+  const notifySuccess = () => toast.success(<ToastSuccess />);
+  const ToastSuccess = () => (
+    <span className='text-lg text-green-600 font-semibold font-poppins'>Subscription successful</span>
+  );
+
   return (
     <motion.section
       className="px-4 py-10 sm:px-6 lg:px-16 text-black"
@@ -23,7 +29,7 @@ export default function Newsletter() {
               const email = e.target.email.value.trim();
               if (email) {
                 console.log("Subscribed:", email);
-                e.target.reset();
+                notifySuccess();
               }
             }}>
             <input name="email" type="email" required
