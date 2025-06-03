@@ -79,7 +79,7 @@ const SignUp = () => {
         }
 
         // saving user info on MongoDB
-        fetch('http://localhost:3000/users', {
+        fetch('https://ph-assignment-10-server-nu.vercel.app/users', {
           method: 'POST',
           headers: {
             'content-type': 'application/json'
@@ -101,7 +101,7 @@ const SignUp = () => {
             navigate(from);
           }).catch(error => console.log(error));
       })
-      
+
       .catch((error) => {
         const errorMessage = error.message;
         setError(true);

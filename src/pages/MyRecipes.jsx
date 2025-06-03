@@ -20,7 +20,7 @@ const MyRecipes = () => {
     }).then((result) => {
       if (result.isConfirmed) {
 
-        fetch(`http://localhost:3000/recipes/${_id}`, {
+        fetch(`https://ph-assignment-10-server-nu.vercel.app/recipes/${_id}`, {
           method: 'DELETE'
         })
           .then(res => res.json())

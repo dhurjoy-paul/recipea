@@ -42,11 +42,11 @@ const UpdateRecipe = () => {
 
     const formData = new FormData(form);
     const updatedRecipe = Object.fromEntries(formData.entries());
-    console.log(updatedRecipe);
+    // console.log(updatedRecipe);
     setRecipe(updatedRecipe);
     updatedRecipe.categories = selectedCategories;
 
-    fetch(`http://localhost:3000/recipes/${_id}`, {
+    fetch(`https://ph-assignment-10-server-nu.vercel.app/recipes/${_id}`, {
       method: 'PUT',
       headers: {
         'content-type': 'application/json',

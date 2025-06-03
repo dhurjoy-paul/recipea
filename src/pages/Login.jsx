@@ -55,7 +55,7 @@ const Login = () => {
         const signInInfo = { email, lastSignInTime: userCredential.user?.metadata?.lastSignInTime }
 
         // saving user info on MongoDB
-        fetch('http://localhost:3000/users', {
+        fetch('https://ph-assignment-10-server-nu.vercel.app/users', {
           method: 'PATCH',
           headers: {
             'content-type': 'application/json'

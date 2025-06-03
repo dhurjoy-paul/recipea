@@ -39,7 +39,7 @@ const AddRecipe = () => {
     newRecipe.categories = selectedCategories;
     newRecipe.likeCount = 0;
 
-    fetch('http://localhost:3000/recipes', {
+    fetch('https://ph-assignment-10-server-nu.vercel.app/recipes', {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
