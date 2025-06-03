@@ -10,7 +10,6 @@ import Email from '../components/ui/Email'
 import { AuthContext } from '../contexts/AuthContext'
 import { auth } from '../firebase/firebase.init'
 import { FaHome } from "react-icons/fa";
-import DottedButton from '../components/ui/DottedButton'
 
 const Login = () => {
   const { signInUser } = useContext(AuthContext);
@@ -79,10 +78,6 @@ const Login = () => {
 
   return (
     <div className='w-[440px] h-screen mx-auto flex flex-col gap-6 justify-center items-center'>
-      {/* <Helmet>
-        <title>FireAuth | Login</title>
-        <meta name="description" content="A modern authentication app using Firebase, React, and Tailwind CSS." />
-      </Helmet> */}
       <div className="shadow-lg w-[440px] bg-base-200 rounded-2xl border border-dashed">
         <h4 className='text-2xl font-medium text-center pt-6 pb-2'>Log In</h4>
         <div className="card-body">

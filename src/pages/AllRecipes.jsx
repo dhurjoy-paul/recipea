@@ -11,7 +11,7 @@ const AllRecipes = () => {
 
       <Fade direction="down" triggerOnce>
         <div className="text-center mb-10">
-          <h2 className="text-3xl font-fondamento text-primary">All Delicious Recipes</h2>
+          <h2 className="text-3xl font-fondamento font-semibold text-primary">All Delicious Recipes</h2>
         </div>
       </Fade>
 
@@ -29,7 +29,7 @@ const AllRecipes = () => {
               <div className="h-48 bg-base-300">
                 <img
                   src={recipe.image}
-                  alt={recipe.title}
+                  alt={`${recipe.title} (Image not found)`}
                   className="w-full h-full object-cover"
                 />
               </div>

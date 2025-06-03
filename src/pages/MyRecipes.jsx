@@ -1,14 +1,14 @@
+import { useState } from "react";
 import { FaHeart } from "react-icons/fa";
 import { Link, useLoaderData } from "react-router";
-import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Swal from "sweetalert2";
 
 const MyRecipes = () => {
-  const recipes = useLoaderData();
+  const InitialRecipes = useLoaderData();
+  const [recipes, setRecipes] = useState(InitialRecipes);
 
   const handleDelete = (_id) => {
-    console.log(_id);
     Swal.fire({
       title: "Are you sure?",
       text: "You won't be able to revert this!",
@@ -31,18 +31,18 @@ const MyRecipes = () => {
                 text: "Your recipe has been deleted.",
                 icon: "success"
               });
+
+              const remainingRecipes = recipes.filter(recipe => recipe._id !== _id);
+              setRecipes(remainingRecipes);
             }
           })
-
-
       }
     });
   }
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 mt-24">
-      <ToastContainer />
-      <h2 className="text-3xl font-fondamento text-center text-primary mb-10">My Recipes</h2>
+      <h2 className="text-3xl font-fondamento font-semibold text-center text-primary mb-10 flex items-center justify-center gap-2">My Recipes <span className="text-xl text-base-content font-roboto-mono font-bold">({recipes.length})</span></h2>
 
       <div className="space-y-6">
         {recipes.map((recipe) => (
@@ -54,7 +54,7 @@ const MyRecipes = () => {
             <div className="md:w-1/3 h-52 md:h-auto">
               <img
                 src={recipe.image}
-                alt={recipe.title}
+                alt={`${recipe.title} (Image not found)`}
                 className="w-full h-full object-cover"
               />
             </div>

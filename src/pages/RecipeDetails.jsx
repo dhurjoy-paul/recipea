@@ -28,7 +28,7 @@ const RecipeDetails = () => {
           <div className="md:w-1/3 h-52 md:h-auto">
             <img
               src={recipe.image}
-              alt={recipe.title}
+              alt={`${recipe.title} (Image not found)`}
               className="w-full h-full object-cover"
             />
           </div>

@@ -43,12 +43,6 @@ const router = createBrowserRouter([
         hydrateFallbackElement: <h1>loading</h1>,
         loader: () => fetch('http://localhost:3000/recipes'),
         Component: MyRecipes,
-      },
-      {
-        path: '/update-recipe/:id',
-        hydrateFallbackElement: <h1>loading</h1>,
-        loader: ({ params }) => fetch(`http://localhost:3000/recipes/${params.id}`),
-        Component: UpdateRecipe,
       }
     ]
   },
@@ -65,6 +59,12 @@ const router = createBrowserRouter([
         Component: Register,
       }
     ]
+  },
+  {
+    path: '/update-recipe/:id',
+    hydrateFallbackElement: <h1>loading</h1>,
+    loader: ({ params }) => fetch(`http://localhost:3000/recipes/${params.id}`),
+    Component: UpdateRecipe,
   },
   {
     path: '/*',
