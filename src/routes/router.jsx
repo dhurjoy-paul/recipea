@@ -19,7 +19,7 @@ const router = createBrowserRouter([
       {
         index: true,
         hydrateFallbackElement: <h1>loading</h1>,
-        loader: () => fetch('https://ph-assignment-10-server-nu.vercel.app/recipes'),
+        loader: () => fetch('https://ph-assignment-10-server-nu.vercel.app/top-recipes'),
         Component: Home,
       },
       {
