@@ -10,6 +10,7 @@ import MyRecipes from "../pages/MyRecipes";
 import NotFoundPage from "../pages/NotFoundPage";
 import RecipeDetails from "../pages/RecipeDetails";
 import UpdateRecipe from "../pages/UpdateRecipe";
+import Loader from "../components/ui/Loader";
 
 const router = createBrowserRouter([
   {
@@ -18,13 +19,13 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        hydrateFallbackElement: <h1>loading</h1>,
+        hydrateFallbackElement: <Loader />,
         loader: () => fetch('https://ph-assignment-10-server-nu.vercel.app/top-recipes'),
         Component: Home,
       },
       {
         path: '/all-recipes',
-        hydrateFallbackElement: <h1>loading</h1>,
+        hydrateFallbackElement: <Loader />,
         loader: () => fetch('https://ph-assignment-10-server-nu.vercel.app/recipes'),
         Component: AllRecipes,
       },
@@ -34,13 +35,13 @@ const router = createBrowserRouter([
       },
       {
         path: '/recipe-details/:id',
-        hydrateFallbackElement: <h1>loading</h1>,
+        hydrateFallbackElement: <Loader />,
         loader: ({ params }) => fetch(`https://ph-assignment-10-server-nu.vercel.app/recipes/${params.id}`),
         Component: RecipeDetails,
       },
       {
         path: '/my-recipes',
-        hydrateFallbackElement: <h1>loading</h1>,
+        hydrateFallbackElement: <Loader />,
         loader: () => fetch('https://ph-assignment-10-server-nu.vercel.app/recipes'),
         Component: MyRecipes,
       }
@@ -62,7 +63,7 @@ const router = createBrowserRouter([
   },
   {
     path: '/update-recipe/:id',
-    hydrateFallbackElement: <h1>loading</h1>,
+    hydrateFallbackElement: <Loader />,
     loader: ({ params }) => fetch(`https://ph-assignment-10-server-nu.vercel.app/recipes/${params.id}`),
     Component: UpdateRecipe,
   },
