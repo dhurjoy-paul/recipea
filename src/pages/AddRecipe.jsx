@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useContext } from 'react';
 import Swal from 'sweetalert2';
 import { LuImage, LuUtensilsCrossed, LuListOrdered, LuText, LuClock3 } from 'react-icons/lu';
 import { TbWorld } from 'react-icons/tb';
@@ -7,12 +7,14 @@ import Button2 from '../components/ui/Button2';
 import InputField from '../components/ui/InputField';
 import TextAreaField from '../components/ui/TextAreaField';
 import { useNavigate } from 'react-router';
+import { AuthContext } from '../contexts/AuthContext';
 
 const cuisineOptions = ['Italian', 'Mexican', 'Indian', 'Chinese', 'Others'];
 const categoryOptions = ['Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Vegan'];
 
 const AddRecipe = () => {
   const navigate = useNavigate();
+  const { user } = useContext(AuthContext);
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [showCuisineHint, setShowCuisineHint] = useState(false);
   const formRef = useRef(null);
@@ -35,9 +37,12 @@ const AddRecipe = () => {
     } setShowCuisineHint(false);
 
     const formData = new FormData(form);
-    const newRecipe = Object.fromEntries(formData.entries());
-    newRecipe.categories = selectedCategories;
-    newRecipe.likeCount = 0;
+    const newRecipe = {
+      ...Object.fromEntries(formData.entries()),
+      categories: selectedCategories,
+      likeCount: 0,
+      userId: user?.uid
+    };
 
     fetch('https://ph-assignment-10-server-nu.vercel.app/recipes', {
       method: 'POST',
