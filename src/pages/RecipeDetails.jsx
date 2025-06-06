@@ -1,10 +1,38 @@
+import { useContext, useState } from "react";
 import { FaHeart } from "react-icons/fa";
 import { useLoaderData } from "react-router";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { AuthContext } from "../contexts/AuthContext";
+import { ToastContainer, toast } from "react-toastify";
 
 const RecipeDetails = () => {
   const recipe = useLoaderData();
+  const { user } = useContext(AuthContext);
+  const [likeCount, setLikeCount] = useState(recipe.likeCount);
+  const [isLiking, setIsLiking] = useState(false);
+
+  const handleLike = async () => {
+    if (!user) return toast.error("Please log in to like recipes.");
+    if (user.uid === recipe.userId) return toast.warning("You can't like your own recipe.");
+
+    try {
+      setIsLiking(true);
+      setLikeCount((prev) => prev + 1);
+
+      fetch(`https://ph-assignment-10-server-nu.vercel.app/recipes/${recipe._id}/like`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: user.uid })
+      })
+        .then(res => res.json())
+        .then(data => console.log("liked"))
+      toast.success("Liked!");
+    }
+    catch (err) {
+      setLikeCount((prev) => prev - 1);
+      toast.error("Failed to like recipe.");
+    }
+    finally { setIsLiking(false) }
+  };
 
   return (
     <div className="max-w-7xl min-h-[60vh] mx-auto px-4 py-8 mt-24">
@@ -13,7 +41,7 @@ const RecipeDetails = () => {
       <h2 className="text-3xl font-fondamento text-center text-primary mb-4">Recipes Details</h2>
       <p className="space-x-1.5 text-center mb-6 font-fondamento font-bold">
         <span className="text-xl">"</span>
-        <span className="text-primary">{recipe.likeCount}</span>
+        <span className="text-primary">{likeCount}</span>
         <span className="font-roboto font-medium italic"> people interested in</span>
         <span className="font-roboto-mono italic text-secondary"> {recipe.title}</span>
         <span className="text-xl">"</span>
@@ -74,10 +102,11 @@ const RecipeDetails = () => {
             <div className="flex items-center justify-between pt-2">
               <div className="flex items-center gap-[6px] text-red-500">
                 <div><FaHeart className="text-lg" /></div>
-                <span className="text-base text-base-content font-roboto font-medium">{recipe.likeCount}</span>
+                <span className="text-base text-base-content font-roboto font-medium">{likeCount}</span>
               </div>
 
-              <button className="btn btn-sm px-4 bg-red-500 hover:bg-red-600 text-white rounded-md shadow-sm">
+              <button onClick={handleLike} disabled={user?.uid === recipe.userId || isLiking}
+                className="btn btn-sm px-4 bg-red-500 hover:bg-red-600 text-white rounded-md shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
                 Add Favorite
               </button>
             </div>
