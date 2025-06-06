@@ -54,7 +54,7 @@ const MyRecipes = () => {
   if (loading) return <Loader />;
 
   return (
-    <div className="max-w-7xl min-h-screen mx-auto px-4 py-8 mt-24">
+    <div className="max-w-7xl min-h-[60vh] mx-auto px-4 py-8 mt-24">
       <h2 className="text-3xl font-fondamento font-semibold text-center text-primary mb-10 flex items-center justify-center gap-2">
         My Recipes{" "}
         <span className="text-xl text-base-content font-roboto-mono font-bold">

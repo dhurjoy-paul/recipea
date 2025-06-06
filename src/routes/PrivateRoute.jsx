@@ -8,7 +8,7 @@ const PrivateRoute = ({ children }) => {
   const location = useLocation();
 
   if (loading) { return <Loader /> };
-  if (user && user?.email) {
+  if (user && user?.uid) {
     return children;
   } else {
     return <Navigate state={location.pathname} to='/auth/login' />

@@ -19,24 +19,18 @@ const SignUp = () => {
   const location = useLocation();
   const from = location.state?.from?.pathname || '/';
 
-  // auto password checking
+  // state management
   const [pwd, setPwd] = useState('');
   const [errors, setErrors] = useState([]);
-
-  // message system
   const [successMsg, setSuccessMsg] = useState(false);
   const [error, setError] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  const handlePassChange = (e) => {
-    const value = e.target.value;
-    setPwd(value);
-    setErrors(validate(value));
-  };
-
+  // toast notifications
   const notifySuccess = () => toast.success(<ToastSuccess />);
   const notifyFailed = (error) => toast.error(<ToastFailed error={error} />);
-  const notifyInvalid = (error) => toast.error(<ToastInvalid />);
+  const notifyInvalid = () => toast.error(<ToastInvalid />);
+
   const ToastSuccess = () => (
     <span className='text-lg text-green-600 font-semibold font-poppins'>Registration successful</span>
   );
@@ -48,7 +42,7 @@ const SignUp = () => {
       <p>{error}</p>
     </div>
   );
-  const ToastInvalid = ({ error }) => (
+  const ToastInvalid = () => (
     <div className='font-semibold font-poppins'>
       <div className='flex gap-3 mb-1'>
         <span className='text-lg text-red-600 font-semibold font-poppins'>Registration failed</span>
@@ -57,7 +51,13 @@ const SignUp = () => {
     </div>
   );
 
-  const handleRegister = e => {
+  const handlePassChange = (e) => {
+    const value = e.target.value;
+    setPwd(value);
+    setErrors(validate(value));
+  };
+
+  const handleRegister = (e) => {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
@@ -68,40 +68,42 @@ const SignUp = () => {
     setError(false);
     setErrorMsg('');
 
-    if (errors.length === 0 && pwd.length > 0) { console.log("Password Okay") } else return;
+    if (errors.length > 0 || pwd.length === 0) { return }
 
     createUser(email, password)
       .then((result) => {
+        const uid = result.user.uid;
         const userProfile = {
-          ...userInfo,
+          ...userInfo, uid,
           creationTime: result.user?.metadata?.creationTime,
-          lastSignInTime: result.user?.metadata?.lastSignInTime
-        }
+          lastSignInTime: result.user?.metadata?.lastSignInTime,
+        };
 
-        // saving user info on MongoDB
+        // Save user to DB
         fetch('https://ph-assignment-10-server-nu.vercel.app/users', {
           method: 'POST',
-          headers: {
-            'content-type': 'application/json'
-          },
-          body: JSON.stringify(userProfile)
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(userProfile),
         })
           .then(res => res.json())
           .then(data => {
             if (data.insertedId) {
-              notifySuccess();
+              const profile = { displayName: name, photoURL: photo };
+
+              updateProfile(auth.currentUser, profile)
+                .then(() => {
+                  setUser({ ...auth.currentUser });
+                  notifySuccess();
+                  navigate(from);
+                })
+                .catch(err => {
+                  console.error('Profile update error:', err);
+                  notifySuccess();
+                  navigate(from);
+                });
             }
-          })
-
-        const profile = { displayName: name, photoURL: photo };
-        updateProfile(auth.currentUser, profile)
-          .then(() => {
-            setUser({ ...auth.currentUser });
-            console.log('Profile Created');
-            navigate(from);
-          }).catch(error => console.log(error));
+          });
       })
-
       .catch((error) => {
         const errorMessage = error.message;
         setError(true);
@@ -110,11 +112,11 @@ const SignUp = () => {
         console.log('Email-Password Register Error:', error);
         if (errorMessage === "Firebase: Error (auth/email-already-in-use).") {
           notifyInvalid();
-          return;
+        } else {
+          notifyFailed(errorMessage);
         }
-        notifyFailed(error.message);
       });
-  }
+  };
 
   return (
     <div className='w-[440px] h-screen mx-auto flex flex-col gap-6 justify-center items-center'>
@@ -125,15 +127,11 @@ const SignUp = () => {
             <InputField icon={<FaRegPenToSquare color='#848E94' />} name='name' placeholder='Enter your fullname ...' ariaLabel='fullname' hint='Enter your fullname' />
             <InputField icon={<FaLink color='#848E94' />} name='photo' placeholder='Enter your photo url ...' ariaLabel='photo url' hint='Enter your valid photo URL' />
             <InputField icon={<LuMail color='#848E94' />} name='email' placeholder='Enter your email address ...' ariaLabel='email address' hint='Enter valid email address' />
-
             <AutoPwd onChange={handlePassChange} value={pwd} errors={errors} pwd={pwd} />
-
-            {/* submit button */}
             <div className='flex flex-col'>
               <Button2 label='Register' icon={<LuNotebookPen size={22} type='submit' />} />
             </div>
-            <p className='text-base mt-2'>Already have an account? <Link
-              to='/auth/login' className='text-primary underline hover:text-red-400'>Login</Link></p>
+            <p className='text-base mt-2'>Already have an account? <Link to='/auth/login' className='text-primary underline hover:text-red-400'>Login</Link></p>
           </form>
         </div>
         {successMsg && <p className='text-center text-success font-medium px-6 pb-6'>Congrats!!! User created successfully.</p>}
@@ -142,7 +140,7 @@ const SignUp = () => {
       <AuthSignIn />
       <Button2 label={`Back to Home`} to='/' icon={<FaHome />} />
     </div>
-  )
-}
+  );
+};
 
-export default SignUp
+export default SignUp;

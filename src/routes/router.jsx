@@ -11,6 +11,7 @@ import NotFoundPage from "../pages/NotFoundPage";
 import RecipeDetails from "../pages/RecipeDetails";
 import UpdateRecipe from "../pages/UpdateRecipe";
 import Loader from "../components/ui/Loader";
+import PrivateRoute from "./PrivateRoute";
 
 const router = createBrowserRouter([
   {
@@ -31,19 +32,19 @@ const router = createBrowserRouter([
       },
       {
         path: '/add-recipe',
-        Component: AddRecipe,
+        element: <PrivateRoute><AddRecipe /></PrivateRoute>
       },
       {
         path: '/recipe-details/:id',
         hydrateFallbackElement: <Loader />,
         loader: ({ params }) => fetch(`https://ph-assignment-10-server-nu.vercel.app/recipes/${params.id}`),
-        Component: RecipeDetails,
+        element: <PrivateRoute><RecipeDetails /></PrivateRoute>
       },
       {
         path: '/my-recipes',
         hydrateFallbackElement: <Loader />,
         loader: () => fetch('https://ph-assignment-10-server-nu.vercel.app/recipes'),
-        Component: MyRecipes,
+        element: <PrivateRoute><MyRecipes /></PrivateRoute>
       }
     ]
   },
@@ -65,7 +66,7 @@ const router = createBrowserRouter([
     path: '/update-recipe/:id',
     hydrateFallbackElement: <Loader />,
     loader: ({ params }) => fetch(`https://ph-assignment-10-server-nu.vercel.app/recipes/${params.id}`),
-    Component: UpdateRecipe,
+    element: <PrivateRoute><UpdateRecipe /></PrivateRoute>
   },
   {
     path: '/*',
