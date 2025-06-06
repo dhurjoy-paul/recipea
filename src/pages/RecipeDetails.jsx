@@ -9,6 +9,13 @@ const RecipeDetails = () => {
   const { user } = useContext(AuthContext);
   const [likeCount, setLikeCount] = useState(recipe.likeCount);
   const [isLiking, setIsLiking] = useState(false);
+  const notifySuccess = () => toast.success(<ToastSuccess />);
+  const ToastSuccess = () => (
+    <div className='space-x-1 text-lg font-semibold font-poppins'>
+      <span className='text-orange-600'>{recipe.title}</span>
+      <span className='text-green-600'>added to favorite!</span>
+    </div>
+  )
 
   const handleLike = async () => {
     if (!user) return toast.error("Please log in to like recipes.");
@@ -25,11 +32,10 @@ const RecipeDetails = () => {
       })
         .then(res => res.json())
         .then(data => console.log("liked"))
-      toast.success("Liked!");
+      notifySuccess();
     }
     catch (err) {
       setLikeCount((prev) => prev - 1);
-      toast.error("Failed to like recipe.");
     }
     finally { setIsLiking(false) }
   };
@@ -106,7 +112,7 @@ const RecipeDetails = () => {
               </div>
 
               <button onClick={handleLike} disabled={user?.uid === recipe.userId || isLiking}
-                className="btn btn-sm px-4 bg-red-500 hover:bg-red-600 text-white rounded-md shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                className="btn btn-sm px-4 bg-red-500 hover:bg-red-600 text-white rounded-md shadow-sm disabled:bg-black  disabled:text-gray-500 disabled:cursor-not-allowed">
                 Add Favorite
               </button>
             </div>
