@@ -100,7 +100,7 @@ const RecipeDetails = () => {
               </p>
               <p>
                 <span className="font-medium text-secondary">Instructions:</span>{" "}
-                <span className="line-clamp-2">{recipe.instructions}</span>
+                <span className="">{recipe.instructions}</span>
               </p>
             </div>
 

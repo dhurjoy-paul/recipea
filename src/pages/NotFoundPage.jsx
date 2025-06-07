@@ -30,13 +30,13 @@ const NotFoundPage = () => {
       <p className="mt-8 mb-2 text-sm italic font-roboto text-gray-500">Browse top recipes from our homepage.</p>
       <ul className="grid gap-2 sm:grid-cols-3 text-sm font-roboto">
         <li>
-          <Link to="/recipes/chocolate-lava-cake" className="link-hover">🍫 Chocolate Lava Cake</Link>
+          <Link to="https://ph-assignment-10-33664.web.app/recipe-details/68446e9b6eb1f8415e55f1ed" className="link-hover">🍗 Chicken Alfredo</Link>
         </li>
         <li>
-          <Link to="/recipes/creamy-carbonara" className="link-hover">🥓 Creamy Carbonara</Link>
+          <Link to="https://ph-assignment-10-33664.web.app/recipe-details/68446fc85e4fdc8f97e3c10c" className="link-hover">🍛 Paneer Butter Masala</Link>
         </li>
         <li>
-          <Link to="/recipes/spicy-ramen" className="link-hover">🍜 Spicy Ramen Bowl</Link>
+          <Link to="https://ph-assignment-10-33664.web.app/recipe-details/684472985e4fdc8f97e3c114" className="link-hover">🍦 Rose Pistachio Kulfi</Link>
         </li>
       </ul>
     </div>

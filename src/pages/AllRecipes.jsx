@@ -22,7 +22,7 @@ const AllRecipes = () => {
   }, [selectedCuisine, recipes]);
 
   return (
-    <div className="max-w-7xl mx-auto mt-28 mb-12 px-4 lg:px-0">
+    <div className="max-w-7xl min-h-[60vh] mx-auto mt-28 mb-12 px-4 lg:px-0">
       <Fade direction="down" triggerOnce>
         <div className="flex flex-col md:flex-row md:justify-between items-center gap-4 mb-12">
           <h2 className="text-3xl font-fondamento font-semibold text-center text-primary flex items-center justify-center gap-2">All Delicious Recipes <span className="text-xl text-base-content font-roboto-mono font-bold">({recipes.length})</span></h2>

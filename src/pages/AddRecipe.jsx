@@ -85,7 +85,7 @@ const AddRecipe = () => {
           });
 
         }
-        // form.reset();
+        form.reset();
         setSelectedCategories([]);
         setShowCuisineHint(false);
       });
