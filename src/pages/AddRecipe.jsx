@@ -55,47 +55,37 @@ const AddRecipe = () => {
       .then((data) => {
         if (data.insertedId) {
           Swal.fire({
-            title: '<strong>🎉 Recipe Added Successfully!</strong>',
-            icon: 'success',
-            html: `
-              <p>Your recipe was saved.</p>
-              <p class="mt-2">What would you like to do next?</p>
-            `,
+            title: "<strong>🎉 Recipe Added Successfully!</strong>",
+            icon: "success",
+            html: `<p class="mt-2">What would you like to do next?</p>`,
             width: 600,
-            padding: '2.5em',
+            // padding: "2.5em",
             color: "#716add",
             background: "#fff",
-            backdrop: `
-              rgba(0,0,123,0.4)
-              url("https://i.ibb.co/TBnWtXqj/recipe-book.gif")
-              top center
-              no-repeat
-            `,
+            backdrop: `rgba(0,0,123,0.4) url("https://i.ibb.co/TBnWtXqj/recipe-book.gif") top center no-repeat `,
             showCloseButton: true,
             showCancelButton: true,
             showDenyButton: true,
-            confirmButtonText: '📂 My Recipes',
-            denyButtonText: '🏠 Home',
-            cancelButtonText: '➕ Add Another',
-            confirmButtonColor: '#3085d6',
-            denyButtonColor: '#aaa',
-            cancelButtonColor: '#28a745',
-            customClass: {
-              popup: 'animate__animated animate__fadeInUp animate__faster',
-            },
-            reverseButtons: true,
+            confirmButtonText: "📂 My Recipes",
+            denyButtonText: "🏠 Home",
+            cancelButtonText: "➕ Add Another",
+            confirmButtonColor: "rgb(112,102,224)",
+            denyButtonColor: "#DC3741",
+            cancelButtonColor: "#28a745",
+            customClass: { popup: "animate__animated animate__fadeInUp animate__faster" },
+            reverseButtons: true
           }).then((result) => {
             if (result.isConfirmed) {
-              navigate('/my-recipes');
+              navigate("/my-recipes");
             } else if (result.isDenied) {
-              navigate('/');
+              navigate("/");
             } else if (result.dismiss === Swal.DismissReason.cancel) {
-              navigate('/add-recipe');
+              navigate("/add-recipe");
             }
           });
 
         }
-        form.reset();
+        // form.reset();
         setSelectedCategories([]);
         setShowCuisineHint(false);
       });
