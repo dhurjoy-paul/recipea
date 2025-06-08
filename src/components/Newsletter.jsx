@@ -26,7 +26,7 @@ export default function Newsletter() {
           <form className="flex flex-col sm:flex-row items-center gap-4 max-w-xl mx-auto"
             onSubmit={(e) => {
               e.preventDefault();
-              const email = e.target.email.value.trim();
+              const email = e.target.email.value;
               if (email) {
                 console.log("Subscribed:", email);
                 notifySuccess();
