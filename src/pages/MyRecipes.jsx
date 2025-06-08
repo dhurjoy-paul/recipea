@@ -21,6 +21,7 @@ const MyRecipes = () => {
   const [editRecipe, setEditRecipe] = useState(null);
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [showCuisineHint, setShowCuisineHint] = useState(false);
+  const [shouldOpenModal, setShouldOpenModal] = useState(false);
 
   useEffect(() => {
     if (!user?.uid) return;
@@ -36,6 +37,13 @@ const MyRecipes = () => {
       });
   }, [user?.uid]);
 
+  useEffect(() => {
+    if (editRecipe && shouldOpenModal) {
+      document.getElementById('update_modal')?.showModal();
+      setShouldOpenModal(false);
+    }
+  }, [editRecipe, shouldOpenModal]);
+
   const handleDelete = (_id) => {
     Swal.fire({
       title: "Are you sure?",
@@ -45,28 +53,27 @@ const MyRecipes = () => {
       confirmButtonColor: "#3085d6",
       cancelButtonColor: "#d33",
       confirmButtonText: "Yes, delete it!"
-    })
-      .then((result) => {
-        if (result.isConfirmed) {
-          fetch(`https://ph-assignment-10-server-nu.vercel.app/recipes/${_id}`, {
-            method: 'DELETE'
-          })
-            .then(res => res.json())
-            .then(data => {
-              if (data.deletedCount) {
-                Swal.fire("Deleted!", "Your recipe has been deleted.", "success");
-                const remaining = recipes.filter(recipe => recipe._id !== _id);
-                setRecipes(remaining);
-              }
-            });
-        }
-      });
+    }).then((result) => {
+      if (result.isConfirmed) {
+        fetch(`https://ph-assignment-10-server-nu.vercel.app/recipes/${_id}`, {
+          method: 'DELETE'
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (data.deletedCount) {
+              Swal.fire("Deleted!", "Your recipe has been deleted.", "success");
+              const remaining = recipes.filter(recipe => recipe._id !== _id);
+              setRecipes(remaining);
+            }
+          });
+      }
+    });
   };
 
   const openEditModal = (recipe) => {
     setEditRecipe(recipe);
     setSelectedCategories(recipe.categories || []);
-    document.getElementById('update_modal').showModal();
+    setShouldOpenModal(true);
   }
 
   const handleUpdate = (e) => {
