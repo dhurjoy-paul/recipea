@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { FaHeart } from "react-icons/fa";
 import { LuImage, LuUtensilsCrossed, LuListOrdered, LuText, LuClock3 } from 'react-icons/lu';
 import { TbWorld } from 'react-icons/tb';
@@ -21,7 +21,8 @@ const MyRecipes = () => {
   const [editRecipe, setEditRecipe] = useState(null);
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [showCuisineHint, setShowCuisineHint] = useState(false);
-  const [shouldOpenModal, setShouldOpenModal] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const modalRef = useRef(null);
 
   useEffect(() => {
     if (!user?.uid) return;
@@ -36,13 +37,6 @@ const MyRecipes = () => {
         setLoading(false);
       });
   }, [user?.uid]);
-
-  useEffect(() => {
-    if (editRecipe && shouldOpenModal) {
-      document.getElementById('update_modal')?.showModal();
-      setShouldOpenModal(false);
-    }
-  }, [editRecipe, shouldOpenModal]);
 
   const handleDelete = (_id) => {
     Swal.fire({
@@ -73,8 +67,11 @@ const MyRecipes = () => {
   const openEditModal = (recipe) => {
     setEditRecipe(recipe);
     setSelectedCategories(recipe.categories || []);
-    setShouldOpenModal(true);
-  }
+    setModalOpen(true);
+    setTimeout(() => {
+      modalRef.current?.showModal();
+    }, 0);
+  };
 
   const handleUpdate = (e) => {
     e.preventDefault();
@@ -107,11 +104,13 @@ const MyRecipes = () => {
 
           const updatedRecipes = recipes.map((r) => r._id === editRecipe._id ? { ...r, ...updatedRecipe } : r);
           setRecipes(updatedRecipes);
-          document.getElementById('update_modal').close();
+          modalRef.current?.close();
         } else {
           Swal.fire({ icon: 'error', title: `Update failed`, text: `Recipe not found or invalid ID.` });
         }
       });
+
+    setModalOpen(false);
   };
 
   const handleCategoryChange = (e) => {
@@ -172,10 +171,10 @@ const MyRecipes = () => {
       )}
 
       {/* Modal */}
-      <dialog id="update_modal" className="modal">
+      <dialog ref={modalRef} id="update_modal" className="modal">
         <div className="modal-box max-w-5xl">
           {editRecipe && (
-            <form onSubmit={handleUpdate} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <form key={editRecipe?._id} onSubmit={handleUpdate} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div className='flex flex-col gap-4'>
                 <div className='min-h-16 border-2 border-secondary rounded-xl'>
                   <img src={editRecipe.image} className='w-full h-auto rounded-xl' alt={`${editRecipe.title}`} />
@@ -214,7 +213,7 @@ const MyRecipes = () => {
               </div>
             </form>
           )}
-          <form method="dialog" className="modal-backdrop">
+          <form method="dialog" className="modal-backdrop" onClick={() => { setModalOpen(false); setEditRecipe(null); setSelectedCategories([]) }}>
             <button className="btn text-base-content rounded-lg mt-3">Close</button>
           </form>
         </div>
